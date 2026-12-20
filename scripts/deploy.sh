@@ -9,6 +9,9 @@ if [ "$1" != "11" ] && [ "$1" != "12" ]; then
   exit 1;
 fi
 
+# echo '=> Run fast tests.'
+./scripts/test.sh "$1"
+
 echo ''
 echo '-----'
 echo 'About to create the realistic_dummy_content_default network if it does not exist,'

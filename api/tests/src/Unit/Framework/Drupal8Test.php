@@ -2,14 +2,17 @@
 
 namespace Drupal\Tests\realistic_dummy_content_api\Unit\Framework;
 
-use Drupal\realistic_dummy_content_api\Framework\Drupal8;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\realistic_dummy_content_api\Framework\Drupal8;
 
 /**
  * Tests for \Drupal\realistic_dummy_content_api\Framework\Drupal8.
  *
  * @group realistic_dummy_content
  */
+#[Group('realistic_dummy_content')]
 class Drupal8Test extends TestCase {
 
   /**
@@ -28,7 +31,8 @@ class Drupal8Test extends TestCase {
    *
    * @dataProvider providerSetEntityProperty
    */
-   public function testSetEntityProperty(string $message, object &$entity, string $property, $value, $expected): void {
+  #[DataProvider('providerSetEntityProperty')]
+  public function testSetEntityProperty(string $message, object &$entity, string $property, $value, $expected): void {
     $output = $entity;
     $instance = new Drupal8();
 
@@ -43,46 +47,38 @@ class Drupal8Test extends TestCase {
     $this->assertEquals($expected, $output, $message);
   }
 
-  // public function testSetEntityProperty(string $message, object &$entity, string $property, $value, $expected): void {
-  //   $object = $this->createMock(Drupal8::class);
-
-  //   $ref = new \ReflectionClass(Drupal8::class);
-  //   if ($ref->hasMethod('setEntityProperty')) {
-  //     $method = $ref->getMethod('setEntityProperty');
-  //     $method->setAccessible(true);
-
-  //     $output = $entity;
-  //     $instance = new Drupal8(); // Or however you actually get an instance
-  //     $instance->setEntityProperty($output, $property, $value);
-  //   }
-
-  //   if ($output != $expected) {
-  //     print_r([
-  //       'output' => $output,
-  //       'expected' => $expected,
-  //     ]);
-  //   }
-  //   $this->assertEquals($expected, $output, $message);
-  // }
-
   /**
    * Provider for testSetEntityProperty().
    */
   public static function providerSetEntityProperty(): array {
-    $template = new class {
+    $template = new class() {
+      /**
+       * A placeholder property.
+       *
+       * @var mixed
+       */
       public $whatever;
 
+      /**
+       * Sets a property dynamically.
+       *
+       * @param string $param
+       *   The property name.
+       * @param mixed $value
+       *   The property value.
+       */
       public function set($param, $value) {
         $this->{$param} = $value;
       }
+
     };
 
-    // Case 1: Direct string value
+    // Case 1: Direct string value.
     $entity1 = clone $template;
     $expected1 = clone $template;
     $expected1->whatever = ['Hello World'];
 
-    // Case 2: Array with 'set' key, still should assign 'Hello World' (string)
+    // Case 2: Array with 'set' key, still should assign 'Hello World' (string).
     $entity2 = clone $template;
     $expected2 = clone $template;
     $expected2->whatever = 'Hello World';

@@ -2,14 +2,17 @@
 
 namespace Drupal\Tests\realistic_dummy_content_api\Unit\includes;
 
-use Drupal\realistic_dummy_content_api\includes\RealisticDummyContentTermReferenceField;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\realistic_dummy_content_api\includes\RealisticDummyContentTermReferenceField;
 
 /**
  * Tests for RealisticDummyContentTermReferenceField class.
  *
  * @group realistic_dummy_content
  */
+#[Group('realistic_dummy_content')]
 class RealisticDummyContentTermReferenceFieldTest extends TestCase {
 
   /**
@@ -51,6 +54,7 @@ class RealisticDummyContentTermReferenceFieldTest extends TestCase {
    *
    * @dataProvider providerGetTid
    */
+  #[DataProvider('providerGetTid')]
   public function testGetTid(string $message, array $vocabularies, array $field_info, bool $expect_exception, string $name, $expected) {
 
     $object = $this->getMockBuilder(RealisticDummyContentTermReferenceField::class)
@@ -72,7 +76,6 @@ class RealisticDummyContentTermReferenceFieldTest extends TestCase {
     $object->method('fieldInfoField')->willReturn(['settings' => ['allowed_values' => $field_info]]);
 
     $object->method('vocabularyMachineName')->willReturnCallback([$this, 'callbackVocabularyMachineName']);
-
 
     $object->method('taxonomyLoadTree')->willReturnCallback([$this, 'callbackTaxonomyLoadTree']);
     $object->method('termId')->willReturnCallback([$this, 'callbackTermId']);

@@ -2,14 +2,17 @@
 
 namespace Drupal\Tests\realistic_dummy_content_api\Unit\includes;
 
-use Drupal\realistic_dummy_content_api\includes\Math;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\realistic_dummy_content_api\includes\Math;
 
 /**
  * Tests for \Drupal\realistic_dummy_content_api\includes\Math.
  *
  * @group realistic_dummy_content
  */
+#[Group('realistic_dummy_content')]
 class MathTest extends TestCase {
 
   /**
@@ -27,6 +30,7 @@ class MathTest extends TestCase {
    *
    * @dataProvider providerTestSequential
    */
+  #[DataProvider('providerTestSequential')]
   public function testSequential($start, $end, $hash, $expected) {
     $math = new Math();
 
