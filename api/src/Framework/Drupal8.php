@@ -48,14 +48,21 @@ class Drupal8 extends Framework implements FrameworkInterface {
    * {@inheritdoc}
    */
   public function develGenerate(array $info) {
-    if ($info['entity_type'] == 'node') {
+    if (($info['entity_type'] ?? '') == 'node') {
       $info['entity_type'] = 'content';
     }
+
     $info = array_merge([
       'pass' => 'some-password',
       'time_range' => 0,
       'roles' => [],
+      'num' => 10,
+      'max_comments' => 0,
+      'kill' => FALSE,
     ], $info);
+
+    // Ensure comment count is always an integer.
+    $info['max_comments'] = (int) ($info['max_comments'] ?? 0);
 
     // @phpstan-ignore-next-line
     $plugin_manager = \Drupal::service('plugin.manager.develgenerate');
