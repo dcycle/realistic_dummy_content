@@ -1,0 +1,39 @@
+---
+# Common configuration for Drupal 11 and Drupal 12.
+
+services:
+
+  webserver:
+    build:
+      context: .
+    depends_on:
+      - drupal
+    ports:
+      - "80"
+
+  drupal:
+    build:
+      context: .
+    volumes:
+      - "sitesdefault:/var/www/html/sites/default"
+      - ".:/var/www/html/modules/custom/realistic_dummy_content"
+    ports:
+      - "80"
+    links:
+      - mysql:mysql
+    working_dir: /var/www/html
+
+  mysql:
+    image: mariadb
+    environment:
+      MYSQL_DATABASE: drupal
+      MYSQL_ROOT_PASSWORD: drupal
+      MYSQL_ALLOW_EMPTY_PASSWORD: 'no'
+
+volumes:
+  sitesdefault:
+
+networks:
+  default:
+    name: realistic_dummy_content_default
+    external: true
