@@ -28,27 +28,42 @@ class Drupal8Test extends TestCase {
    *
    * @dataProvider providerSetEntityProperty
    */
-  public function testSetEntityProperty(string $message, object &$entity, string $property, $value, $expected): void {
-    $object = $this->createMock(Drupal8::class);
+   public function testSetEntityProperty(string $message, object &$entity, string $property, $value, $expected): void {
+    $output = $entity;
+    $instance = new Drupal8();
 
     $ref = new \ReflectionClass(Drupal8::class);
+
     if ($ref->hasMethod('setEntityProperty')) {
       $method = $ref->getMethod('setEntityProperty');
-      $method->setAccessible(true);
 
-      $output = $entity;
-      $instance = new Drupal8(); // Or however you actually get an instance
-      $instance->setEntityProperty($output, $property, $value);
+      $method->invokeArgs($instance, [&$output, $property, $value]);
     }
 
-    if ($output != $expected) {
-      print_r([
-        'output' => $output,
-        'expected' => $expected,
-      ]);
-    }
     $this->assertEquals($expected, $output, $message);
   }
+
+  // public function testSetEntityProperty(string $message, object &$entity, string $property, $value, $expected): void {
+  //   $object = $this->createMock(Drupal8::class);
+
+  //   $ref = new \ReflectionClass(Drupal8::class);
+  //   if ($ref->hasMethod('setEntityProperty')) {
+  //     $method = $ref->getMethod('setEntityProperty');
+  //     $method->setAccessible(true);
+
+  //     $output = $entity;
+  //     $instance = new Drupal8(); // Or however you actually get an instance
+  //     $instance->setEntityProperty($output, $property, $value);
+  //   }
+
+  //   if ($output != $expected) {
+  //     print_r([
+  //       'output' => $output,
+  //       'expected' => $expected,
+  //     ]);
+  //   }
+  //   $this->assertEquals($expected, $output, $message);
+  // }
 
   /**
    * Provider for testSetEntityProperty().
@@ -61,7 +76,7 @@ class Drupal8Test extends TestCase {
         $this->{$param} = $value;
       }
     };
-  
+
     // Case 1: Direct string value
     $entity1 = clone $template;
     $expected1 = clone $template;
