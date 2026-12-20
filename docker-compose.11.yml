@@ -9,7 +9,7 @@ services:
   webserver:
     build:
       context: .
-      dockerfile: Dockerfile-nginx-only
+      dockerfile: Dockerfile-nginx-11
     depends_on:
       - drupal
     ports:
