@@ -4,5 +4,5 @@
 #
 set -e
 
-docker-compose down -v
+docker compose down -v
 docker network rm realistic_dummy_content_default

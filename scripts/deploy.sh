@@ -19,12 +19,12 @@ echo '-----'
 echo 'About to start persistent (-d) containers based on the images defined'
 echo 'in ./Dockerfile-* files. We are also telling docker-compose to'
 echo 'rebuild the images if they are out of date.'
-docker-compose up -d --build
+docker compose up -d --build
 
 echo ''
 echo '-----'
 echo 'Running the deploy scripts on the container.'
-docker-compose exec -T drupal /bin/bash -c 'cd ./modules/custom/realistic_dummy_content/scripts/lib/docker-resources && ./deploy.sh'
+docker compose exec -T drupal /bin/bash -c 'cd ./modules/custom/realistic_dummy_content/scripts/lib/docker-resources && ./deploy.sh'
 
 echo ''
 echo '-----'
