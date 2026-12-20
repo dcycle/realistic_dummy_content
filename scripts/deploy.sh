@@ -22,7 +22,7 @@ echo '-----'
 echo 'About to start persistent (-d) containers based on the images defined'
 echo 'in ./Dockerfile-* files. We are also telling docker-compose to'
 echo 'rebuild the images if they are out of date.'
-docker compose -f docker-compose."$1".yml up -d --build
+docker compose -f docker-compose.yml -f docker-compose."$1".yml up -d --build
 
 echo ''
 echo '-----'
