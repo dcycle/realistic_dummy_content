@@ -1,0 +1,6 @@
+---
+services:
+  realistic_dummy_content_api.realistic_dummy_content_api_hooks:
+    class: Drupal\realistic_dummy_content_api\Hook\RealisticDummyContentApiHooks
+    arguments:
+      - '@module_handler'

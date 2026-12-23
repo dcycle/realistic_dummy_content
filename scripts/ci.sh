@@ -18,14 +18,13 @@ echo '=> Drupal PHPUnit tests on required Drupal 11 environment.'
 echo '=> Destroy the Drupal 11 environment.'
 ./scripts/destroy.sh
 
-
 echo '=> Deploy a Drupal 12 environment.'
 ./scripts/deploy.sh 12
 
 echo '=> Drupal PHPUnit tests on required Drupal 12 environment.'
 ./scripts/php-unit-drupal.sh
 
-# echo '=> Tests on Drupal 12 environment using drush 13.'
+echo '=> Tests on Drupal 12 environment using drush 13.'
 ./scripts/test-running-environment.sh
 ./scripts/test-running-environment-drush.sh drupal
 ./scripts/test-running-environment-delete.sh

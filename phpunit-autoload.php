@@ -3,30 +3,29 @@
 /**
  * @file
  * PHPUnit class autoloader.
- *
- * PHPUnit knows nothing about Drupal, so provide PHPUnit with the bare
- * minimum it needs to know in order to find classes by namespace.
- *
- * Used by the PHPUnit test runner and referenced in ./phpunit.xml.
- *
- * See also https://blog.dcycle.com/unit
  */
 
+require_once __DIR__ . '/phpunit-bootstrap.php';
+
 spl_autoload_register(function ($class) {
-  $custom_code = [
-    'realistic_dummy_content' => '.',
-    'realistic_dummy_content_api' => 'api',
+
+  $namespaces = [
+    'Drupal\\realistic_dummy_content\\' => __DIR__ . '/src/',
+    'Drupal\\realistic_dummy_content_api\\' => __DIR__ . '/api/src/',
   ];
 
-  require_once 'phpunit-bootstrap.php';
+  foreach ($namespaces as $namespace => $directory) {
+    if (strpos($class, $namespace) === 0) {
+      $relative_class = substr($class, strlen($namespace));
 
-  foreach ($custom_code as $namespace => $dir) {
-    if (substr($class, 0, strlen('Drupal\\' . $namespace . '\\')) === 'Drupal\\' . $namespace . '\\') {
-      $class2 = preg_replace('/^Drupal\\\\' . $namespace . '\\\\/', '', $class);
-      $path = $dir . '/tests/' . str_replace('\\', '/', $class2) . '.php';
-      if (file_exists($path)) {
+      $path = $directory . str_replace('\\', '/', $relative_class) . '.php';
+
+      if (is_file($path)) {
         require_once $path;
       }
+
+      return;
     }
   }
+
 });

@@ -7,8 +7,10 @@
  * See the Realistic Dummy Content module for an example of how to use.
  */
 
+use Drupal\Core\Hook\Attribute\LegacyHook;
 use Drupal\realistic_dummy_content_api\Framework\Framework;
 use Drupal\realistic_dummy_content_api\includes\Math;
+use Drupal\realistic_dummy_content_api\Hook\RealisticDummyContentApiHooks;
 use Drupal\realistic_dummy_content_api\includes\RealisticDummyContentRecipe;
 
 /**
@@ -51,19 +53,6 @@ function realistic_dummy_content_api_argcheck(array $callbacks) {
 }
 
 /**
- * Callback to make sure data is a content type, not a bundle.
- *
- * @param mixed $data
- *   Some data to check.
- *
- * @return bool
- *   Whether or not the data is ok.
- */
-function realistic_dummy_content_api_argcheck_entitytype($data) {
-  return is_string($data) && $data != 'article';
-}
-
-/**
  * Returns the current framework.
  *
  * @return string
@@ -74,6 +63,19 @@ function realistic_dummy_content_api_version() {
     return 'Drupal7';
   }
   return 'Drupal8';
+}
+
+/**
+ * Callback to make sure data is a content type, not a bundle.
+ *
+ * @param mixed $data
+ *   Some data to check.
+ *
+ * @return bool
+ *   Whether or not the data is ok.
+ */
+function realistic_dummy_content_api_argcheck_entitytype($data) {
+  return is_string($data) && $data != 'article';
 }
 
 /**
@@ -109,52 +111,18 @@ define('REALISTIC_DUMMY_CONTENT_API_RANDOM', TRUE);
 /**
  * Implements hook_entity_presave().
  */
+#[LegacyHook]
 function realistic_dummy_content_api_entity_presave($entity) {
-  try {
-    Framework::instance()->hookEntityPresave($entity);
-  }
-  // Hook implementations should never throw exceptions, so we'll catch them
-  // all here.
-  catch (\Throwable $e) {
-    drupal_set_message($e->getMessage());
-  }
+  \Drupal::service(RealisticDummyContentApiHooks::class)->entityPresave($entity);
 }
 
 /**
  * Implements hook_realistic_dummy_content_attribute_manipulator_alter().
  */
+#[LegacyHook]
 function realistic_dummy_content_api_realistic_dummy_content_attribute_manipulator_alter(&$class, &$info) {
-  $type = isset($info['type']) ? $info['type'] : NULL;
-  $machine_name = isset($info['machine_name']) ? $info['machine_name'] : NULL;
-  $entity = isset($info['entity']) ? $info['entity'] : NULL;
-  $field_name = isset($info['field_name']) ? $info['field_name'] : NULL;
-  // If you want to implement a particular manipulator class for a field or
-  // property you can do so by implementing this hook and reproducing what's
-  // below for your own field or property type.
-  switch (Framework::instance()->fieldTypeMachineName($info)) {
-    case 'text_with_summary':
-      // For example the body.
-      // If realistic_dummy_content_ai module installed then generate then
-      // handle text generation from
-      // realistic_dummy_content_ai_realistic_dummy_content_attribute_manipulator_alter.
-      if (!\Drupal::moduleHandler()->moduleExists('realistic_dummy_content_ai')) {
-        $class = '\Drupal\realistic_dummy_content_api\includes\RealisticDummyContentTextWithSummaryField';
-      }
-      break;
-
-    case 'taxonomy_term_reference':
-      // For example, tags on articles.
-      $class = '\Drupal\realistic_dummy_content_api\includes\RealisticDummyContentTermReferenceField';
-      break;
-
-    case 'image':
-      // For example, images on articles.
-      $class = '\Drupal\realistic_dummy_content_api\includes\RealisticDummyContentImageField';
-      break;
-
-    default:
-      break;
-  }
+  // realistic_dummy_content_api_realistic_dummy_content_attribute_manipulator_alter
+  \Drupal::service(RealisticDummyContentApiHooks::class)->rardcaManipulatorAlter($class, $info);
 }
 
 /**
@@ -258,21 +226,16 @@ function realistic_dummy_content_api_validate_class($class) {
  * Implements hook_realistic_dummy_content_api_class().
  */
 function realistic_dummy_content_api_realistic_dummy_content_api_class($entity, $type, $filter = []) {
-  return array(
-    // Insert class names for all classes which can modify entities for the
-    // given type. These classes must exist, either through Drupal's
-    // autoload system or be included explictely, and they must be
-    // subclasses of RealisticDummyContentBase.
-    '\Drupal\realistic_dummy_content_api\includes\RealisticDummyContentFieldModifier',
-  );
+  // realistic_dummy_content_api_realistic_dummy_content_api_class
+  return \Drupal::service(RealisticDummyContentApiHooks::class)->rdcrdcac($entity, $type, $filter);
 }
 
 /**
  * Implements hook_realistic_dummy_content_api_dummy().
  */
 function realistic_dummy_content_api_realistic_dummy_content_api_dummy($entity, $type) {
-  $return = Framework::instance()->entityIsDummy($entity, $type);
-  return $return;
+  // realistic_dummy_content_api_realistic_dummy_content_api_dummy
+  return \Drupal::service(RealisticDummyContentApiHooks::class)->rdcardcad($entity, $type);
 }
 
 /**
