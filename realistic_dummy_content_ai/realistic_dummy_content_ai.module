@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * @file
+ * Provides AI-generated images for realistic dummy content.
+ */
+
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\realistic_dummy_content_ai\Hook\RealisticDummyContentAiHooks;
+
+/**
+ * Implements hook_help().
+ */
+#[LegacyHook]
+function realistic_dummy_content_ai_help($route_name) {
+  \Drupal::service(RealisticDummyContentAiHooks::class)->realisticDummyContentAiHelp($route_name);
+}
+
+/**
+ * Implements hook_realistic_dummy_content_attribute_manipulator_alter().
+ */
+#[LegacyHook]
+function realistic_dummy_content_ai_realistic_dummy_content_attribute_manipulator_alter(&$class, &$info) {
+  // realistic_dummy_content_ai_realistic_dummy_content_attribute_manipulator_alter.
+  \Drupal::service(RealisticDummyContentAiHooks::class)->rdcardcama($class, $info);
+}

@@ -6,7 +6,7 @@ description: >
   Dummy Content module for an example of how to do this). Do not enable on
   production sites.
 package: Development
-core_version_requirement: ^10 || ^11
+core_version_requirement: ^11 || ^12
 php: 8.x
 tags:
   - developer

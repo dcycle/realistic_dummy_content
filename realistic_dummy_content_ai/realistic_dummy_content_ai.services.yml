@@ -1,0 +1,4 @@
+---
+services:
+  realistic_dummy_content_ai.realistic_dummy_content_ai_hooks:
+    class: Drupal\realistic_dummy_content_ai\Hook\RealisticDummyContentAiHooks

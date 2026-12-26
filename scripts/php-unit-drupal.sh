@@ -1,7 +1,7 @@
 #!/bin/bash
 #
-# Run unit tests a la Drupal. Requires the container to be running.
+# Run unit tests.
 #
-set -e
 
-docker-compose exec -T drupal /bin/bash -c 'drush en -y simpletest && php core/scripts/run-tests.sh realistic_dummy_content'
+docker run --rm -v "$(pwd)":/app dcycle/phpunit:1 \
+  --group realistic_dummy_content

@@ -1,4 +1,4 @@
-FROM dcycle/drupal:9
+FROM dcycle/drupal:12
 
 RUN export COMPOSER_MEMORY_LIMIT=-1 && composer require drupal/devel
 

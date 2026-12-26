@@ -48,14 +48,22 @@ class Drupal8 extends Framework implements FrameworkInterface {
    * {@inheritdoc}
    */
   public function develGenerate(array $info) {
-    if ($info['entity_type'] == 'node') {
+    if (($info['entity_type'] ?? '') == 'node') {
       $info['entity_type'] = 'content';
     }
+
     $info = array_merge([
       'pass' => 'some-password',
       'time_range' => 0,
       'roles' => [],
+      'num' => 10,
+      'max_comments' => 0,
+      'kill' => FALSE,
     ], $info);
+
+    // Ensure comment count is always an integer.
+    $info['max_comments'] = (int) ($info['max_comments'] ?? 0);
+
     // @phpstan-ignore-next-line
     $plugin_manager = \Drupal::service('plugin.manager.develgenerate');
     $instance = $plugin_manager->createInstance($info['entity_type'], []);
@@ -295,9 +303,9 @@ class Drupal8 extends Framework implements FrameworkInterface {
    * {@inheritdoc}
    */
   public function fieldTypeMachineName(array $info) {
-    $machine_name = isset($info['machine_name']) ? $info['machine_name'] : NULL;
-    $entity = isset($info['entity']) ? $info['entity'] : NULL;
-    $field_name = isset($info['field_name']) ? $info['field_name'] : NULL;
+    $machine_name = $info['machine_name'] ?? NULL;
+    $entity = $info['entity'] ?? NULL;
+    $field_name = $info['field_name'] ?? NULL;
 
     if ($machine_name == 'entity_reference' && $entity && $field_name) {
       $settings = $entity->getFieldDefinition($field_name)->getSettings();
@@ -349,6 +357,7 @@ class Drupal8 extends Framework implements FrameworkInterface {
    * {@inheritdoc}
    */
   public function getPath($type, $name) {
+    // @phpstan-ignore-next-line
     return \Drupal::service('extension.path.resolver')->getPath($type, $name);
   }
 

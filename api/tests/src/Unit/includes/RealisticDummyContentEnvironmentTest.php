@@ -2,8 +2,9 @@
 
 namespace Drupal\Tests\realistic_dummy_content_api\Unit\includes;
 
-use Drupal\realistic_dummy_content_api\includes\RealisticDummyContentEnvironment;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\realistic_dummy_content_api\includes\RealisticDummyContentEnvironment;
 
 /**
  * Dummy file, used to test how fields manage files.
@@ -46,6 +47,7 @@ class RealisticDummyContentUnitTestCaseDummyFile {
  *
  * @group realistic_dummy_content
  */
+#[Group('realistic_dummy_content')]
 class RealisticDummyContentEnvironmentTest extends TestCase {
 
   /**

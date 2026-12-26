@@ -2,27 +2,25 @@
 
 namespace Drupal\Tests\realistic_dummy_content_api\Unit\includes;
 
-use Drupal\realistic_dummy_content_api\includes\RealisticDummyContentValueField;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\realistic_dummy_content_api\includes\RealisticDummyContentValueField;
 
 /**
  * Tests for ...\includes\RealisticDummyContentValueField.
  *
  * @group realistic_dummy_content
  */
+#[Group('realistic_dummy_content')]
 class RealisticDummyContentValueFieldTest extends TestCase {
 
   /**
    * Smoke test.
    */
   public function testSmoke() {
-    $object = $this->getMockBuilder(RealisticDummyContentValueField::class)
-      // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
-      ->disableOriginalConstructor()
-      ->getMock();
-
-    $this->assertTrue(is_object($object));
+    $reflection = new \ReflectionClass(RealisticDummyContentValueField::class);
+    $object = $reflection->newInstanceWithoutConstructor();
+    $this->assertInstanceOf(RealisticDummyContentValueField::class, $object);
   }
 
 }
